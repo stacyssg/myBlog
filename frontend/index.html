@@ -7,31 +7,11 @@
   <!-- Libraries to convert Markdown to HTML and sanitize against XSS attacks -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1a1a1a;
-    }
-    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 32px; }
-    .post-card { padding: 16px 0; border-bottom: 1px solid #f3f4f6; }
-    .post-card h2 { margin: 0 0 6px 0; cursor: pointer; color: #2563eb; }
-    .post-card h2:hover { text-decoration: underline; }
-    .meta { font-size: 0.875rem; color: #6b7280; }
-    button {
-      background: #f3f4f6; border: 1px solid #d1d5db; padding: 6px 12px;
-      border-radius: 6px; cursor: pointer; margin-bottom: 20px;
-    }
-    pre { background: #111827; color: #f9fafb; padding: 14px; border-radius: 6px; overflow-x: auto; }
-    code { font-family: ui-monospace, SFMono-Regular, monospace; }
-  </style>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>Learning Log</h1>
+    <h1>Tech and Sauce</h1>
     <p class="meta">Notes on software engineering, networking, and systems.</p>
   </header>
 
@@ -72,7 +52,7 @@
       const safeHtml = DOMPurify.sanitize(marked.parse(post.content_markdown));
 
       app.innerHTML = `
-        <button onclick="loadPostList()">← Back to all posts</button>
+        <button class="secondary" onclick="loadPostList()">← Back to all posts</button>
         <article>
           <h1>${post.title}</h1>
           <div class="meta">Published ${new Date(post.created_at).toLocaleDateString()}</div>

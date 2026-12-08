@@ -1,0 +1,302 @@
+/* ==========================================================================
+   1. THEME CUSTOMIZATION (Edit these variables to re-theme your whole blog)
+   ========================================================================== */
+:root {
+  /* Earthy Light Palette (Default) */
+  --bg-page: #f6f4ef;          /* Warm stone / parchment background */
+  --bg-surface: #edeae2;       /* Slightly darker sand for cards & code */
+  --bg-input: #fbfaf7;         /* Crisp off-white for form inputs */
+  
+  --text-main: #232624;        /* Deep forest charcoal for easy reading */
+  --text-muted: #5e645f;       /* Muted lichen gray for dates & subtitles */
+  
+  --accent-primary: #2d5a4c;   /* Deep moss green (links, primary buttons) */
+  --accent-hover: #214439;     /* Darker pine green on hover */
+  --accent-warm: #b56547;      /* Terracotta clay (subtle highlights/tags) */
+  
+  --border-subtle: #d8d3c8;    /* Soft organic stone border */
+  
+  /* Code Block Palette */
+  --code-bg: #1e2421;          /* Deep woodland slate */
+  --code-text: #e8ece9;        /* Soft sage-white code text */
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --width-reader: 720px;       /* Optimal line length for reading posts */
+  --width-admin: 1100px;       /* Wider layout for split-screen editor */
+  --radius: 8px;               /* Subtle rounded corners */
+}
+
+/* Optional Dark Mode ("Forest Night") — activate by adding data-theme="dark" to <html> */
+[data-theme="dark"] {
+  --bg-page: #161a18;
+  --bg-surface: #1f2522;
+  --bg-input: #262d29;
+  --text-main: #e6e4dd;
+  --text-muted: #9aa39d;
+  --accent-primary: #7eb09b;
+  --accent-hover: #97c4b1;
+  --accent-warm: #d4846a;
+  --border-subtle: #2f3833;
+  --code-bg: #101312;
+  --code-text: #dce3de;
+}
+
+/* ==========================================================================
+   2. BASE RESET & TYPOGRAPHY
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  max-width: var(--width-reader);
+  margin: 48px auto;
+  padding: 0 24px;
+  line-height: 1.7;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Wider container specifically for admin.html */
+body.admin-layout {
+  max-width: var(--width-admin);
+  margin: 32px auto;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 28px 0;
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 18px;
+  margin-bottom: 36px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+header .meta {
+  width: 100%;
+  margin: 4px 0 0 0;
+}
+
+/* ==========================================================================
+   4. POST LIST & ARTICLE VIEW (index.html)
+   ========================================================================== */
+.post-card {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.post-card:last-child {
+  border-bottom: none;
+}
+
+.post-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.3rem;
+  color: var(--accent-primary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.post-card h2:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. MARKDOWN CONTENT & CODE BLOCKS
+   ========================================================================== */
+article blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  background-color: var(--bg-surface);
+  border-left: 3px solid var(--accent-warm);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--bg-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+pre {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.5;
+  border: 1px solid var(--border-subtle);
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   6. BUTTONS, FORMS & ADMIN EDITOR (admin.html)
+   ========================================================================== */
+button {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border: 1px solid var(--accent-primary);
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Subtle secondary button style (like "Back to all posts") */
+button.secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+  margin-bottom: 24px;
+}
+
+button.secondary:hover {
+  background-color: var(--border-subtle);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  height: 480px;
+}
+
+textarea, .preview {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow-y: auto;
+}
+
+textarea {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  resize: none;
+}
+
+.preview {
+  background-color: var(--bg-surface);
+  line-height: 1.7;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#status {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+/* Stack editor vertically on smaller screens */
+@media (max-width: 768px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  textarea, .preview {
+    min-height: 300px;
+  }
+}

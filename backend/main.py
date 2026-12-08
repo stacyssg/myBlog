@@ -20,7 +20,7 @@ app = FastAPI(title="Learning Log Blog API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 
@@ -50,6 +50,7 @@ class PostSummary(BaseModel):
 class PostDetail(PostSummary):
     content_markdown: str
     published: bool
+ 
 
 def get_db_connection():
     return psycopg.connect(DATABASE_URL, row_factory=dict_row)
@@ -110,3 +111,20 @@ def create_post(post: PostCreate):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="A post with this slug already exists",
         )
+@app.delete(
+        "/api/posts/{slug}", 
+        status_code=status.HTTP_204_NO_CONTENT,
+        dependencies=[Depends(verify_admin_key)],
+    )
+def delete_post(slug:str):
+    with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    DELETE FROM posts WHERE slug = %s;
+                    """,
+                    (slug,),
+                )
+                if cur.rowcount == 0:
+                    raise HTTPException(status_code=404, detail="Post not found")
+    return 
