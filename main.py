@@ -3,6 +3,7 @@ import secrets
 from datetime import datetime
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Security, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
 import psycopg
 from psycopg.errors import UniqueViolation
@@ -14,6 +15,14 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 ADMIN_API_KEY = os.getenv("ADMIN_API_KEY")
 
 app = FastAPI(title="Learning Log Blog API")
+
+# Allow your local frontend to make requests to this API, allows access to ports
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 # Tells FastAPI & Swagger UI to look for an "X-API-Key" HTTP header
 api_key_header = APIKeyHeader(name="X-API-Key")
