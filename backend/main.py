@@ -20,7 +20,7 @@ app = FastAPI(title="Learning Log Blog API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_methods=["GET", "POST", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"],
 )
 
@@ -69,6 +69,41 @@ def list_posts():
             )
             return cur.fetchall()
 
+@app.get(
+    "/api/admin/posts",
+    response_model=list[PostDetail],
+    dependencies=[Depends(verify_admin_key)],
+)
+def list_all_posts():
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, title, slug, content_markdown, published, created_at
+                FROM posts
+                ORDER BY created_at DESC;
+                """
+            )
+            return cur.fetchall()
+
+@app.get("/api/admin/posts/{slug}", response_model=PostDetail)
+def get_admin_post(slug: str, _=Depends(verify_admin_key)):
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, title, slug, content_markdown, published, created_at
+                FROM posts
+                WHERE slug = %s;
+                """,
+                (slug,),
+            )
+            post = cur.fetchone()
+
+    if not post:
+        raise HTTPException(status_code=404, detail="Post not found")
+    return post
+
 @app.get("/api/posts/{slug}", response_model=PostDetail)
 def get_post(slug: str):
     with get_db_connection() as conn:
@@ -111,6 +146,38 @@ def create_post(post: PostCreate):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="A post with this slug already exists",
         )
+@app.put(
+        "/api/posts/{slug}",
+        response_model=PostDetail,
+        dependencies=[Depends(verify_admin_key)],
+    )
+def update_post(slug: str, post: PostCreate):
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    UPDATE posts
+                    SET title = %s,
+                        slug = %s,
+                        content_markdown = %s,
+                        published = %s
+                    WHERE slug = %s
+                    RETURNING id, title, slug, content_markdown, published, created_at;
+                    """,
+                    (post.title, post.slug, post.content_markdown, post.published, slug),
+                )
+                updated = cur.fetchone()
+
+        if not updated:
+            raise HTTPException(status_code=404, detail="Post not found")
+        return updated
+    except UniqueViolation:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A post with this slug already exists",
+        )
+
 @app.delete(
         "/api/posts/{slug}", 
         status_code=status.HTTP_204_NO_CONTENT,

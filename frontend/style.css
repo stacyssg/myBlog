@@ -214,6 +214,81 @@ button:active {
 }
 
 /* Subtle secondary button style (like "Back to all posts") */
+/* Admin post management */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+}
+
+.dashboard-card strong {
+  font-size: 1.5rem;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.status-badge.published {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.status-badge.draft {
+  background: var(--accent-warm);
+  color: white;
+}
+
+.publish-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.publish-toggle input {
+  width: auto;
+}
+
+.post-manager {
+  margin-top: 36px;
+}
+
+.managed-post {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.managed-post h3 {
+  margin: 0 0 4px;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.post-actions .delete-post {
+  background-color: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
 button.secondary {
   background-color: var(--bg-surface);
   color: var(--text-main);

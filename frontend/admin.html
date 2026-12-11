@@ -7,12 +7,31 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
 </head>
+
+
+
 <body class="admin-layout">
   <header>
     <h1>Write a New Post</h1>
     <a href="index.html">← View Live Blog</a>
   </header>
+
+  <section class="dashboard" aria-label="Post dashboard">
+    <article class="dashboard-card">
+      <strong id="totalPostCount">0</strong>
+      <span>Total Posts</span>
+    </article>
+    <article class="dashboard-card">
+      <strong id="publishedPostCount">0</strong>
+      <span>Published</span>
+    </article>
+    <article class="dashboard-card">
+      <strong id="draftPostCount">0</strong>
+      <span>Drafts</span>
+    </article>
+  </section>
 
   <div class="controls">
     <input type="text" id="title" placeholder="Post Title (e.g., How DNS Works)" />
@@ -26,76 +45,18 @@
   </div>
 
   <div class="actions">
-    <button onclick="publishPost()">Publish Post</button>
+    <label class="publish-toggle">
+      <input type="checkbox" id="published" checked />
+      Publish immediately
+    </label>
+    <button id="publishButton">Publish Post</button>
     <span id="status"></span>
   </div>
 
-  <script>
-    const API_BASE = "http://127.0.0.1:8000/api";
-    const titleInput = document.getElementById("title");
-    const slugInput = document.getElementById("slug");
-    const markdownInput = document.getElementById("markdown");
-    const previewDiv = document.getElementById("preview");
-    const statusSpan = document.getElementById("status");
+  <section class="post-manager">
+    <h2>Manage Posts</h2>
+    <div id="postList">Loading posts...</div>
+  </section>
 
-    // Auto-generate a URL-friendly slug as you type the title
-    titleInput.addEventListener("input", () => {
-      slugInput.value = titleInput.value
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .replace(/\s+/g, "-");
-    });
-
-    // Live-render sanitized Markdown in the right pane as you type
-    markdownInput.addEventListener("input", () => {
-      const raw = markdownInput.value;
-      previewDiv.innerHTML = raw
-        ? DOMPurify.sanitize(marked.parse(raw))
-        : "<em>Live preview will appear here...</em>";
-    });
-
-    async function publishPost() {
-      const title = titleInput.value.trim();
-      const slug = slugInput.value.trim();
-      const content_markdown = markdownInput.value.trim();
-      const apiKey = document.getElementById("apiKey").value.trim();
-
-      if (!title || !slug || !content_markdown || !apiKey) {
-        statusSpan.style.color = "red";
-        statusSpan.textContent = "Please fill in all fields and your API key.";
-        return;
-      }
-
-      statusSpan.style.color = "#374151";
-      statusSpan.textContent = "Publishing...";
-
-      try {
-        const res = await fetch(`${API_BASE}/posts`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-API-Key": apiKey,
-          },
-          body: JSON.stringify({ title, slug, content_markdown, published: true }),
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          statusSpan.style.color = "red";
-          statusSpan.textContent = `Error (${res.status}): ${data.detail || "Failed to publish"}`;
-          return;
-        }
-
-        statusSpan.style.color = "green";
-        statusSpan.textContent = "Published! Redirecting to blog...";
-        setTimeout(() => { window.location.href = "index.html"; }, 1000);
-      } catch (err) {
-        statusSpan.style.color = "red";
-        statusSpan.textContent = "Network error: Is FastAPI running?";
-      }
-    }
-  </script>
 </body>
 </html>
